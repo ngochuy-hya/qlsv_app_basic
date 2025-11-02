@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/fragment_homepage">
+
+    <!-- Trang chính -->
+    <fragment
+        android:id="@+id/fragment_homepage"
+        android:name="com.example.qlsv.fragments.HomepageFragment"
+        android:label="Homepage" />
+
+    <!-- Profile -->
+    <fragment
+        android:id="@+id/fragment_profile"
+        android:name="com.example.qlsv.fragments.ProfileFragment"
+        android:label="Profile">
+        <!-- Chuyển tới thông tin người dùng -->
+        <action
+            android:id="@+id/action_fragment_profile_to_fragment_user_info"
+            app:destination="@id/fragment_user_info" />
+
+        <!-- Chuyển tới đổi mật khẩu -->
+        <action
+            android:id="@+id/action_fragment_profile_to_fragment_change_password"
+            app:destination="@id/fragment_change_password" />
+    </fragment>
+
+    <!-- User Info -->
+    <fragment
+        android:id="@+id/fragment_user_info"
+        android:name="com.example.qlsv.fragments.UserInfoFragment"
+        android:label="Thông tin tài khoản"
+        tools:layout="@layout/fragment_user_info">
+        <!-- Chuyển tới chỉnh sửa thông tin -->
+        <action
+            android:id="@+id/action_fragment_user_info_to_fragment_edit_info"
+            app:destination="@id/fragment_edit_info" />
+    </fragment>
+
+    <!-- Chỉnh sửa thông tin -->
+    <fragment
+        android:id="@+id/fragment_edit_info"
+        android:name="com.example.qlsv.fragments.EditInfoFragment"
+        android:label="Chỉnh sửa thông tin"
+        tools:layout="@layout/fragment_edit_info" />
+
+    <!-- Đổi mật khẩu -->
+    <fragment
+        android:id="@+id/fragment_change_password"
+        android:name="com.example.qlsv.fragments.ChangePasswordFragment"
+        android:label="Đổi mật khẩu"
+        tools:layout="@layout/fragment_change_password" />
+
+    <!-- Giáo viên -->
+    <fragment
+        android:id="@+id/fragment_teacher"
+        android:name="com.example.qlsv.fragments.TeacherFragment"
+        android:label="Teachers" />
+
+    <fragment
+        android:id="@+id/fragment_add_teacher"
+        android:name="com.example.qlsv.fragments.AddTeacherFragment"
+        android:label="Thêm giáo viên"
+        tools:layout="@layout/fragment_add_teacher" />
+
+    <fragment
+        android:id="@+id/fragment_edit_teacher"
+        android:name="com.example.qlsv.fragments.EditTeacherFragment"
+        android:label="Chỉnh sửa giáo viên">
+        <argument
+            android:name="teacherId"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/fragment_detail_teacher"
+        android:name="com.example.qlsv.fragments.DetailTeacherFragment"
+        android:label="Chi tiết giáo viên">
+        <argument
+            android:name="teacherId"
+            app:argType="integer" />
+    </fragment>
+
+    <!-- Sinh viên -->
+    <fragment
+        android:id="@+id/fragment_student"
+        android:name="com.example.qlsv.fragments.StudentFragment"
+        android:label="Students" />
+
+    <fragment
+        android:id="@+id/fragment_add_student"
+        android:name="com.example.qlsv.fragments.AddStudentFragment"
+        android:label="Thêm sinh viên"
+        tools:layout="@layout/fragment_add_student" />
+
+    <fragment
+        android:id="@+id/fragment_edit_student"
+        android:name="com.example.qlsv.fragments.EditStudentFragment"
+        android:label="Chỉnh sửa sinh viên">
+        <argument
+            android:name="studentId"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/fragment_detail_student"
+        android:name="com.example.qlsv.fragments.DetailStudentFragment"
+        android:label="Chi tiết sinh viên" />
+
+    <!-- Tìm kiếm -->
+    <fragment
+        android:id="@+id/fragment_search"
+        android:name="com.example.qlsv.fragments.SearchFragment"
+        android:label="Search" />
+
+    <!-- Schedule -->
+    <fragment
+        android:id="@+id/fragment_schedule"
+        android:name="com.example.qlsv.fragments.ScheduleFragment"
+        android:label="Lịch dạy"
+        tools:layout="@layout/fragment_schedule" />
+
+    <fragment
+        android:id="@+id/fragment_add_schedule"
+        android:name="com.example.qlsv.fragments.AddScheduleFragment"
+        android:label="Tạo lớp học"
+        tools:layout="@layout/fragment_add_schedule">
+        <action
+            android:id="@+id/action_fragment_add_schedule_to_fragment_select_student"
+            app:destination="@id/fragment_select_student" />
+    </fragment>
+
+    <!-- Chọn học sinh -->
+    <fragment
+        android:id="@+id/fragment_select_student"
+        android:name="com.example.qlsv.fragments.StudentSelectFragment"
+        android:label="Chọn học sinh"
+        tools:layout="@layout/fragment_select_student" />
+
+    <!-- Chỉnh sửa lớp học -->
+    <fragment
+        android:id="@+id/fragment_edit_schedule"
+        android:name="com.example.qlsv.fragments.EditScheduleFragment"
+        android:label="Chỉnh sửa lớp học">
+        <argument
+            android:name="schedule"
+            app:argType="com.example.qlsv.Service.DTO.Response.EditScheduleResponse"
+            app:nullable="false" />
+    </fragment>
+
+</navigation>
